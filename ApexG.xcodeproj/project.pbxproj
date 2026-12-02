@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E035D48F9CEB8A2BB9A298ED /* ApexG/Core/AccelerationRunEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB61ED8F0F9AA3B5F53D6341 /* ApexG/Core/AccelerationRunEngine.swift */; };
+		4AD49E23DE1D25E1C5D07F67 /* ApexG/Core/ApexFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = D50D9156AB04515F4B98D875 /* ApexG/Core/ApexFormatting.swift */; };
+		32BEA58E1E9B5C95E6D8A9A5 /* ApexG/Core/ApexModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59AB4DD548E30BF05E7A6D82 /* ApexG/Core/ApexModels.swift */; };
+		D83726FCC8EB920775D227FE /* ApexG/Core/ApexSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461E2436C766D636BE86B871 /* ApexG/Core/ApexSettings.swift */; };
+		103FDDEAF17B30C79B4B1705 /* ApexG/Core/KinematicsMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 129650340EA155BB268B7BE0 /* ApexG/Core/KinematicsMath.swift */; };
+		EDB23F3BAF1850CB30D4B09C /* ApexG/Sensors/ApexLocationCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59BEBBE305CAFF8BC905645 /* ApexG/Sensors/ApexLocationCollector.swift */; };
+		B19167CB87753B305FA82AD7 /* ApexG/Sensors/ApexMotionCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7126FA60732AA493C01DD739 /* ApexG/Sensors/ApexMotionCollector.swift */; };
+		1B8736F3A2AEF44B3A7DBC3F /* ApexG/Sensors/ApexTelemetryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FEC4A237FF8FC5339DFAE0 /* ApexG/Sensors/ApexTelemetryCoordinator.swift */; };
+		B7AB5F6BA2DD7D6C76C0BA49 /* ApexG/Sensors/ApexVoiceAnnouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1CC12188B6C4491984C0AA /* ApexG/Sensors/ApexVoiceAnnouncer.swift */; };
+		C28FC40F8C965850EE2FA942 /* ApexG/UI/ApexCockpitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63490DE789CD3AA46C96F96D /* ApexG/UI/ApexCockpitView.swift */; };
+		EDBD1463EE6DC202E79F8045 /* ApexG/UI/ApexGApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EB75D4CF0B2DD10FB34E86 /* ApexG/UI/ApexGApp.swift */; };
+		8D47471DB090E0B71E24D32E /* ApexG/UI/ApexSettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA8D9E43F66FC1995FE40CB /* ApexG/UI/ApexSettingsSheetView.swift */; };
+		1A677BF0366F6BDC545AA7AA /* ApexG/UI/ApexTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C0028361A379F9BF6E3DDF /* ApexG/UI/ApexTheme.swift */; };
+		543A5BEFE691D42681978310 /* ApexG/UI/AttitudeDialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58B66CF91E662B6A7384CE48 /* ApexG/UI/AttitudeDialView.swift */; };
+		6C32C66823D5F4C481D677F5 /* ApexG/UI/DragTimerPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B4B2AAF2607377A4481DD2B /* ApexG/UI/DragTimerPanelView.swift */; };
+		D236BB7BB58B5E4B8EC43D1B /* ApexG/UI/GForceDialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3EC2FABC9C44D9354A6082 /* ApexG/UI/GForceDialView.swift */; };
+		410AB13E498AD7AA8C380B18 /* ApexG/UI/HUDMirrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97920B1A2CB38F39D26FF21E /* ApexG/UI/HUDMirrorView.swift */; };
+		AA6DC7E206FB864EC5E1A8B0 /* ApexG/UI/LeaderboardSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0C1B21D752809B669CFE80 /* ApexG/UI/LeaderboardSheetView.swift */; };
+		130478C493818363E47306FB /* ApexG/UI/RunResultShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6D3E41E56C3AB5DE6FB09B /* ApexG/UI/RunResultShareSheet.swift */; };
+		DD0E21E7C5AD3D6EE0931BE9 /* ApexG/UI/StealthCruiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2D5FF17DAEFF048914A151 /* ApexG/UI/StealthCruiseView.swift */; };
+		4E90599DE1AB84E56E9CDB9C /* ApexG/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4929087E626D64D8D86123B7 /* ApexG/Assets.xcassets */; };
+		600B5788B7C3B26A465DD94B /* ApexG/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 489C9C31C1AC671BE8649685 /* ApexG/PrivacyInfo.xcprivacy */; };
+		68FA6C62FF8820B04AD2C06B /* Tests/ApexGTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602D0962AE85C624ADD04FF7 /* Tests/ApexGTests.swift */; };
+		0172B0E611C5F0907A9432E7 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAEF120F7C7D5320CC5610E6 /* SwiftUI.framework */; };
+		CBA285A6D2FA28D18536EADD /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BB1FBA46C80B26DFE4190AD /* UIKit.framework */; };
+		2F7368FF1AA3C39B93E1BDAF /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7F3A8234644CE55542881B8A /* CoreMotion.framework */; };
+		201A92E130825398C891E245 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 10786290D4BDB9662E041DE5 /* CoreLocation.framework */; };
+		2F29F89E3387519C36EDF0CB /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE4E37A27D7EDDD937E022DA /* AVFoundation.framework */; };
+		D89A410A4BE52105FA107884 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0E123A03FB99BD90F1E3A084 /* QuartzCore.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		51CF54FF65426FB5E7DCD1B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7217F427BB463DD7A8065ECF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 169B25D65683FE12C8FA2275;
+			remoteInfo = ApexG;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B95B5FF8E7AFB957139EC53C /* ApexG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApexG.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D89CC30D7DDBE589D6D68C54 /* ApexGTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ApexGTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB61ED8F0F9AA3B5F53D6341 /* ApexG/Core/AccelerationRunEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AccelerationRunEngine.swift; path = ApexG/Core/AccelerationRunEngine.swift; sourceTree = "<group>"; };
+		D50D9156AB04515F4B98D875 /* ApexG/Core/ApexFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexFormatting.swift; path = ApexG/Core/ApexFormatting.swift; sourceTree = "<group>"; };
+		59AB4DD548E30BF05E7A6D82 /* ApexG/Core/ApexModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexModels.swift; path = ApexG/Core/ApexModels.swift; sourceTree = "<group>"; };
+		461E2436C766D636BE86B871 /* ApexG/Core/ApexSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexSettings.swift; path = ApexG/Core/ApexSettings.swift; sourceTree = "<group>"; };
+		129650340EA155BB268B7BE0 /* ApexG/Core/KinematicsMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KinematicsMath.swift; path = ApexG/Core/KinematicsMath.swift; sourceTree = "<group>"; };
+		F59BEBBE305CAFF8BC905645 /* ApexG/Sensors/ApexLocationCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexLocationCollector.swift; path = ApexG/Sensors/ApexLocationCollector.swift; sourceTree = "<group>"; };
+		7126FA60732AA493C01DD739 /* ApexG/Sensors/ApexMotionCollector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexMotionCollector.swift; path = ApexG/Sensors/ApexMotionCollector.swift; sourceTree = "<group>"; };
+		B5FEC4A237FF8FC5339DFAE0 /* ApexG/Sensors/ApexTelemetryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexTelemetryCoordinator.swift; path = ApexG/Sensors/ApexTelemetryCoordinator.swift; sourceTree = "<group>"; };
+		FE1CC12188B6C4491984C0AA /* ApexG/Sensors/ApexVoiceAnnouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexVoiceAnnouncer.swift; path = ApexG/Sensors/ApexVoiceAnnouncer.swift; sourceTree = "<group>"; };
+		63490DE789CD3AA46C96F96D /* ApexG/UI/ApexCockpitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexCockpitView.swift; path = ApexG/UI/ApexCockpitView.swift; sourceTree = "<group>"; };
+		76EB75D4CF0B2DD10FB34E86 /* ApexG/UI/ApexGApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexGApp.swift; path = ApexG/UI/ApexGApp.swift; sourceTree = "<group>"; };
+		ADA8D9E43F66FC1995FE40CB /* ApexG/UI/ApexSettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexSettingsSheetView.swift; path = ApexG/UI/ApexSettingsSheetView.swift; sourceTree = "<group>"; };
+		B5C0028361A379F9BF6E3DDF /* ApexG/UI/ApexTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexTheme.swift; path = ApexG/UI/ApexTheme.swift; sourceTree = "<group>"; };
+		58B66CF91E662B6A7384CE48 /* ApexG/UI/AttitudeDialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AttitudeDialView.swift; path = ApexG/UI/AttitudeDialView.swift; sourceTree = "<group>"; };
+		0B4B2AAF2607377A4481DD2B /* ApexG/UI/DragTimerPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DragTimerPanelView.swift; path = ApexG/UI/DragTimerPanelView.swift; sourceTree = "<group>"; };
+		9C3EC2FABC9C44D9354A6082 /* ApexG/UI/GForceDialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GForceDialView.swift; path = ApexG/UI/GForceDialView.swift; sourceTree = "<group>"; };
+		97920B1A2CB38F39D26FF21E /* ApexG/UI/HUDMirrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HUDMirrorView.swift; path = ApexG/UI/HUDMirrorView.swift; sourceTree = "<group>"; };
+		0B0C1B21D752809B669CFE80 /* ApexG/UI/LeaderboardSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LeaderboardSheetView.swift; path = ApexG/UI/LeaderboardSheetView.swift; sourceTree = "<group>"; };
+		FA6D3E41E56C3AB5DE6FB09B /* ApexG/UI/RunResultShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunResultShareSheet.swift; path = ApexG/UI/RunResultShareSheet.swift; sourceTree = "<group>"; };
+		CA2D5FF17DAEFF048914A151 /* ApexG/UI/StealthCruiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StealthCruiseView.swift; path = ApexG/UI/StealthCruiseView.swift; sourceTree = "<group>"; };
+		4929087E626D64D8D86123B7 /* ApexG/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = ApexG/Assets.xcassets; sourceTree = "<group>"; };
+		489C9C31C1AC671BE8649685 /* ApexG/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = ApexG/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		64EBE9E30C158DEE67B49511 /* ApexG/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = ApexG/Info.plist; sourceTree = "<group>"; };
+		602D0962AE85C624ADD04FF7 /* Tests/ApexGTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ApexGTests.swift; path = Tests/ApexGTests.swift; sourceTree = "<group>"; };
+		EAEF120F7C7D5320CC5610E6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		3BB1FBA46C80B26DFE4190AD /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		7F3A8234644CE55542881B8A /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		10786290D4BDB9662E041DE5 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		FE4E37A27D7EDDD937E022DA /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		0E123A03FB99BD90F1E3A084 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EBF7C444AA34B16A00FA800C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0172B0E611C5F0907A9432E7 /* SwiftUI.framework in Frameworks */,
+				CBA285A6D2FA28D18536EADD /* UIKit.framework in Frameworks */,
+				2F7368FF1AA3C39B93E1BDAF /* CoreMotion.framework in Frameworks */,
+				201A92E130825398C891E245 /* CoreLocation.framework in Frameworks */,
+				2F29F89E3387519C36EDF0CB /* AVFoundation.framework in Frameworks */,
+				D89A410A4BE52105FA107884 /* QuartzCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2A733CB9EF4FB622A51E477 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		278E4F235CDA2BBD058AB07F = {
+			isa = PBXGroup;
+			children = (
+				041A622338812BC8332EC2DC /* ApexG */,
+				99945D27E2F52C17CF9058B1 /* Tests */,
+				4D0B5F351E37EF5165ECAF5F /* Frameworks */,
+				9D4CD974415CE52EF0CB4209 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		041A622338812BC8332EC2DC /* ApexG */ = {
+			isa = PBXGroup;
+			children = (
+				AB178D9EE300382844053E52 /* Core */,
+				A52CE3CF87B855093D6D8B3A /* Sensors */,
+				183B2695C3D4ED54B5C5D974 /* UI */,
+				4929087E626D64D8D86123B7 /* Assets.xcassets */,
+				64EBE9E30C158DEE67B49511 /* Info.plist */,
+				489C9C31C1AC671BE8649685 /* PrivacyInfo.xcprivacy */,
+			);
+			name = ApexG;
+			sourceTree = "<group>";
+		};
+		AB178D9EE300382844053E52 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BB61ED8F0F9AA3B5F53D6341 /* ApexG/Core/AccelerationRunEngine.swift */,
+				D50D9156AB04515F4B98D875 /* ApexG/Core/ApexFormatting.swift */,
+				59AB4DD548E30BF05E7A6D82 /* ApexG/Core/ApexModels.swift */,
+				461E2436C766D636BE86B871 /* ApexG/Core/ApexSettings.swift */,
+				129650340EA155BB268B7BE0 /* ApexG/Core/KinematicsMath.swift */,
+			);
+			name = Core;
+			sourceTree = "<group>";
+		};
+		A52CE3CF87B855093D6D8B3A /* Sensors */ = {
+			isa = PBXGroup;
+			children = (
+				F59BEBBE305CAFF8BC905645 /* ApexG/Sensors/ApexLocationCollector.swift */,
+				7126FA60732AA493C01DD739 /* ApexG/Sensors/ApexMotionCollector.swift */,
+				B5FEC4A237FF8FC5339DFAE0 /* ApexG/Sensors/ApexTelemetryCoordinator.swift */,
+				FE1CC12188B6C4491984C0AA /* ApexG/Sensors/ApexVoiceAnnouncer.swift */,
+			);
+			name = Sensors;
+			sourceTree = "<group>";
+		};
+		183B2695C3D4ED54B5C5D974 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				63490DE789CD3AA46C96F96D /* ApexG/UI/ApexCockpitView.swift */,
+				76EB75D4CF0B2DD10FB34E86 /* ApexG/UI/ApexGApp.swift */,
+				ADA8D9E43F66FC1995FE40CB /* ApexG/UI/ApexSettingsSheetView.swift */,
+				B5C0028361A379F9BF6E3DDF /* ApexG/UI/ApexTheme.swift */,
+				58B66CF91E662B6A7384CE48 /* ApexG/UI/AttitudeDialView.swift */,
+				0B4B2AAF2607377A4481DD2B /* ApexG/UI/DragTimerPanelView.swift */,
+				9C3EC2FABC9C44D9354A6082 /* ApexG/UI/GForceDialView.swift */,
+				97920B1A2CB38F39D26FF21E /* ApexG/UI/HUDMirrorView.swift */,
+				0B0C1B21D752809B669CFE80 /* ApexG/UI/LeaderboardSheetView.swift */,
+				FA6D3E41E56C3AB5DE6FB09B /* ApexG/UI/RunResultShareSheet.swift */,
+				CA2D5FF17DAEFF048914A151 /* ApexG/UI/StealthCruiseView.swift */,
+			);
+			name = UI;
+			sourceTree = "<group>";
+		};
+		99945D27E2F52C17CF9058B1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				602D0962AE85C624ADD04FF7 /* Tests/ApexGTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		4D0B5F351E37EF5165ECAF5F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EAEF120F7C7D5320CC5610E6 /* SwiftUI.framework */,
+				3BB1FBA46C80B26DFE4190AD /* UIKit.framework */,
+				7F3A8234644CE55542881B8A /* CoreMotion.framework */,
+				10786290D4BDB9662E041DE5 /* CoreLocation.framework */,
+				FE4E37A27D7EDDD937E022DA /* AVFoundation.framework */,
+				0E123A03FB99BD90F1E3A084 /* QuartzCore.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9D4CD974415CE52EF0CB4209 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B95B5FF8E7AFB957139EC53C /* ApexG.app */,
+				D89CC30D7DDBE589D6D68C54 /* ApexGTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		169B25D65683FE12C8FA2275 /* ApexG */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BFB7885D76359168797C52CE /* Build configuration list for PBXNativeTarget "ApexG" */;
+			buildPhases = (
+				E59D8460B0F054A61ACB340C /* Sources */,
+				EBF7C444AA34B16A00FA800C /* Frameworks */,
+				EF49C7E8B8C49E1C311AA962 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ApexG;
+			productName = ApexG;
+			productReference = B95B5FF8E7AFB957139EC53C /* ApexG.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A4D58D7BBCB497D67C3563C7 /* ApexGTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDBF44DD7E48939BB4DF4603 /* Build configuration list for PBXNativeTarget "ApexGTests" */;
+			buildPhases = (
+				A651E243731B7D88C7383F4E /* Sources */,
+				B2A733CB9EF4FB622A51E477 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B6E0A27407D3672AEBCB9E28 /* PBXTargetDependency */,
+			);
+			name = ApexGTests;
+			productName = ApexGTests;
+			productReference = D89CC30D7DDBE589D6D68C54 /* ApexGTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7217F427BB463DD7A8065ECF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					169B25D65683FE12C8FA2275 = { CreatedOnToolsVersion = 16.0; };
+					A4D58D7BBCB497D67C3563C7 = { CreatedOnToolsVersion = 16.0; TestTargetID = 169B25D65683FE12C8FA2275; };
+				};
+			};
+			buildConfigurationList = ADF5BB046D180DEDBD4ACB09 /* Build configuration list for PBXProject "ApexG" */;
+compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "zh-Hans", Base);
+			mainGroup = 278E4F235CDA2BBD058AB07F;
+			productRefGroup = 9D4CD974415CE52EF0CB4209 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				169B25D65683FE12C8FA2275 /* ApexG */,
+				A4D58D7BBCB497D67C3563C7 /* ApexGTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EF49C7E8B8C49E1C311AA962 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E90599DE1AB84E56E9CDB9C /* ApexG/Assets.xcassets in Resources */,
+				600B5788B7C3B26A465DD94B /* ApexG/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E59D8460B0F054A61ACB340C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E035D48F9CEB8A2BB9A298ED /* ApexG/Core/AccelerationRunEngine.swift in Sources */,
+				4AD49E23DE1D25E1C5D07F67 /* ApexG/Core/ApexFormatting.swift in Sources */,
+				32BEA58E1E9B5C95E6D8A9A5 /* ApexG/Core/ApexModels.swift in Sources */,
+				D83726FCC8EB920775D227FE /* ApexG/Core/ApexSettings.swift in Sources */,
+				103FDDEAF17B30C79B4B1705 /* ApexG/Core/KinematicsMath.swift in Sources */,
+				EDB23F3BAF1850CB30D4B09C /* ApexG/Sensors/ApexLocationCollector.swift in Sources */,
+				B19167CB87753B305FA82AD7 /* ApexG/Sensors/ApexMotionCollector.swift in Sources */,
+				1B8736F3A2AEF44B3A7DBC3F /* ApexG/Sensors/ApexTelemetryCoordinator.swift in Sources */,
+				B7AB5F6BA2DD7D6C76C0BA49 /* ApexG/Sensors/ApexVoiceAnnouncer.swift in Sources */,
+				C28FC40F8C965850EE2FA942 /* ApexG/UI/ApexCockpitView.swift in Sources */,
+				EDBD1463EE6DC202E79F8045 /* ApexG/UI/ApexGApp.swift in Sources */,
+				8D47471DB090E0B71E24D32E /* ApexG/UI/ApexSettingsSheetView.swift in Sources */,
+				1A677BF0366F6BDC545AA7AA /* ApexG/UI/ApexTheme.swift in Sources */,
+				543A5BEFE691D42681978310 /* ApexG/UI/AttitudeDialView.swift in Sources */,
+				6C32C66823D5F4C481D677F5 /* ApexG/UI/DragTimerPanelView.swift in Sources */,
+				D236BB7BB58B5E4B8EC43D1B /* ApexG/UI/GForceDialView.swift in Sources */,
+				410AB13E498AD7AA8C380B18 /* ApexG/UI/HUDMirrorView.swift in Sources */,
+				AA6DC7E206FB864EC5E1A8B0 /* ApexG/UI/LeaderboardSheetView.swift in Sources */,
+				130478C493818363E47306FB /* ApexG/UI/RunResultShareSheet.swift in Sources */,
+				DD0E21E7C5AD3D6EE0931BE9 /* ApexG/UI/StealthCruiseView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A651E243731B7D88C7383F4E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68FA6C62FF8820B04AD2C06B /* Tests/ApexGTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B6E0A27407D3672AEBCB9E28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 169B25D65683FE12C8FA2275 /* ApexG */;
+			targetProxy = 51CF54FF65426FB5E7DCD1B9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8F71E6A8DAE10539BFCEE9C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0B34A00D8EF8E6EEA671AF4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				ENABLE_NS_ASSERTIONS = NO;
+			};
+			name = Release;
+		};
+		8734DE918AEF0D5A80098DAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ApexG/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexg.cockpit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		E3FC4ED90378D67A20875812 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ApexG/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexg.cockpit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		BF2AD9653A532BB3B5FF5604 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexg.cockpit.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ApexG.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ApexG";
+			};
+			name = Debug;
+		};
+		98452525B17048821D3F95E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.apexg.cockpit.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ApexG.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ApexG";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ADF5BB046D180DEDBD4ACB09 /* Build configuration list for PBXProject "ApexG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (8F71E6A8DAE10539BFCEE9C0, 0B34A00D8EF8E6EEA671AF4D);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BFB7885D76359168797C52CE /* Build configuration list for PBXNativeTarget "ApexG" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (8734DE918AEF0D5A80098DAD, E3FC4ED90378D67A20875812);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DDBF44DD7E48939BB4DF4603 /* Build configuration list for PBXNativeTarget "ApexGTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (BF2AD9653A532BB3B5FF5604, 98452525B17048821D3F95E4);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7217F427BB463DD7A8065ECF /* Project object */;
+}

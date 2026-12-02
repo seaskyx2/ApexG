@@ -1,0 +1,9 @@
+.build/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+.DS_Store
+__pycache__/
+*.pyc
+*.ipa
+LocalSigning.xcconfig
