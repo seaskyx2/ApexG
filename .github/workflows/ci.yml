@@ -1,0 +1,32 @@
+name: ApexG CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Manifests, Host Physics Tests & iOS Simulator Build
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Info.plist and Privacy Manifest
+        run: plutil -lint ApexG/Info.plist ApexG/PrivacyInfo.xcprivacy
+
+      - name: Run pure-Swift physics & drag engine tests
+        run: |
+          swiftc -parse-as-library ApexG/Core/*.swift Tests/run_host_tests.swift -o /tmp/apexg_host_tests
+          /tmp/apexg_host_tests
+
+      - name: Build iOS Simulator & test bundle (Swift 6.0)
+        run: |
+          xcodebuild \
+            -project ApexG.xcodeproj \
+            -scheme ApexG \
+            -destination 'generic/platform=iOS Simulator' \
+            build-for-testing
