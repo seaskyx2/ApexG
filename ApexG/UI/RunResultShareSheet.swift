@@ -218,7 +218,7 @@ public struct RunResultShareSheet: View {
                 .frame(width: 390)
                 .padding(14)
                 .background(ApexPalette.oledBlack)
-                .preferredColorScheme(.dark)
+                .environment(\.colorScheme, .dark)
         )
         renderer.scale = 3.0
         if let uiImage = renderer.uiImage {

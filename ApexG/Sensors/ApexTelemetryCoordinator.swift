@@ -73,6 +73,7 @@ public final class ApexTelemetryCoordinator: ObservableObject {
     private let coalescer = CoalescedMotionDelivery()
 
     private var isForegroundActive = true
+    private var foregroundActivationUptime: TimeInterval = 0
     private var wantsGPSRunning = false
     private var lastGAlertUptime: TimeInterval = 0
     private var lastReadySpeechUptime: TimeInterval = -100
@@ -112,6 +113,9 @@ public final class ApexTelemetryCoordinator: ObservableObject {
             if signalTimedOut {
                 self.gpsSnapshot.hasFix = false
                 self.gpsSnapshot.speedMPS = 0
+                self.gpsSnapshot.timestampUptime = ProcessInfo.processInfo.systemUptime
+                let nextPhase = self.runEngine.ingestGPS(self.gpsSnapshot)
+                self.handleDragPhaseTransition(nextPhase)
             }
         }
 
@@ -223,6 +227,8 @@ public final class ApexTelemetryCoordinator: ObservableObject {
         switch phase {
         case .active:
             isForegroundActive = true
+            foregroundActivationUptime = ProcessInfo.processInfo.systemUptime
+            _ = coalescer.drain()
             motionCollector.start()
             if wantsGPSRunning {
                 locationCollector.startIfAuthorizedOrRequest(forceRequest: false)
@@ -253,7 +259,7 @@ public final class ApexTelemetryCoordinator: ObservableObject {
     }
 
     private func handleMotionFrame(_ snap: ApexMotionSnapshot, uptime: TimeInterval) {
-        guard isForegroundActive else { return }
+        guard isForegroundActive, uptime >= foregroundActivationUptime else { return }
         motionStream.push(snap)
 
         let overThreshold = snap.isCalibrated && snap.combinedG >= settings.gAlertThreshold
@@ -266,6 +272,11 @@ public final class ApexTelemetryCoordinator: ObservableObject {
         }
 
         guard gpsSnapshot.isRunning else { return }
+        // 若正在进行跑表，允许短暂丢星期间继续 IMU 融合；其余未锁星状态禁止 IMU 幻影触发
+        if case .running = dragPhase {
+        } else {
+            guard gpsSnapshot.hasFix else { return }
+        }
         let nextPhase = runEngine.ingestIMU(longitudinalG: snap.longitudinalG, timestampUptime: uptime)
         handleDragPhaseTransition(nextPhase)
     }

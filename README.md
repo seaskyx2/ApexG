@@ -114,8 +114,9 @@ python3 scripts/generate_xcodeproj.py
 plutil -lint ApexG/Info.plist ApexG/PrivacyInfo.xcprivacy
 
 # 2. Run pure-Swift host physics & state-machine unit tests
-swiftc -parse-as-library ApexG/Core/*.swift Tests/run_host_tests.swift -o /tmp/apexg_host_tests
-/tmp/apexg_host_tests
+tmpdir=$(mktemp -d)
+swiftc -swift-version 6 -parse-as-library ApexG/Core/*.swift Tests/run_host_tests.swift -o "$tmpdir/apexg_host_tests"
+"$tmpdir/apexg_host_tests"
 
 # 3. Build iOS Simulator & test target (Swift 6 strict concurrency)
 xcodebuild -project ApexG.xcodeproj -scheme ApexG -destination 'generic/platform=iOS Simulator' build-for-testing

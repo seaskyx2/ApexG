@@ -137,10 +137,49 @@ struct ApexGHostTests {
             check(rec.isSlopeValid, "Flat road marked valid")
             check(rec.peakG >= 0.5, "Peak G recorded")
 
-            // 幂等重入检查：完赛后继续输入 IMU/GPS 不改写结果
+            // 幂等重入检查：完赛后继续输入 IMU/GPS（包括瞬时丢星帧）不改写也不抹除结果
             let postPhase = engine.ingestIMU(longitudinalG: 0.9, timestampUptime: t + 0.033)
             check(postPhase == .finished(rec), "Finished state remains idempotent under subsequent IMU frames")
+            let lostFixPhase = engine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: false, speedMPS: 0, speedAccuracyMPS: -1, altitudeMeters: 0, horizontalAccuracyMeters: -1, verticalAccuracyMeters: -1, gradePercent: 0, timestampUptime: t + 0.5))
+            check(lostFixPhase == .finished(rec), "Transient GPS fix loss preserves finished run result")
         }
+
+        // 3B. 静止起步 IMU 门控：未获 GPS 起步确认前，即使手机跌落产生 1.3g 假加速度 <2.5s 冲过 100 km/h 也不得提前完赛伪造 PB
+        let dropEngine = AccelerationRunEngine(mode: .zeroTo100)
+        var dtT: TimeInterval = 500.0
+        _ = dropEngine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: true, speedMPS: 0.0, speedAccuracyMPS: 0.4, altitudeMeters: 10, horizontalAccuracyMeters: 4, gradePercent: 0, timestampUptime: dtT))
+        dtT += 1.1
+        _ = dropEngine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: true, speedMPS: 0.0, speedAccuracyMPS: 0.4, altitudeMeters: 10, horizontalAccuracyMeters: 4, gradePercent: 0, timestampUptime: dtT))
+        check(dropEngine.phase == .ready, "Drop test armed")
+        for _ in 0..<70 { // ~2.31s < 2.5s，若无 GPS 门控 1.35g 会冲破 30 m/s
+            dtT += 0.033
+            let p = dropEngine.ingestIMU(longitudinalG: 1.35, timestampUptime: dtT)
+            if case .finished = p {
+                check(false, "IMU-only drop without GPS launch confirmation must never finish run")
+            }
+        }
+        // 超过 2.5s 仍无 GPS 速度应干净回退 .ready
+        dtT += 0.30
+        let reverted = dropEngine.ingestIMU(longitudinalG: 0.0, timestampUptime: dtT)
+        check(reverted == .ready, "Fake high-G drop reverts to READY at 2.5s")
+
+        // 3C. 高频 5Hz 外置 GPS（dt = 0.2s <= 0.25s）无 IMU 帧时仍正常积分距离
+        let hfEngine = AccelerationRunEngine(mode: .zeroTo60)
+        var ht: TimeInterval = 600.0
+        _ = hfEngine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: true, speedMPS: 0.0, speedAccuracyMPS: 0.4, altitudeMeters: 10, horizontalAccuracyMeters: 4, gradePercent: 0, timestampUptime: ht))
+        ht += 1.2
+        _ = hfEngine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: true, speedMPS: 0.0, speedAccuracyMPS: 0.4, altitudeMeters: 10, horizontalAccuracyMeters: 4, gradePercent: 0, timestampUptime: ht))
+        var hfRec: ApexDragRunRecord?
+        for step in 1...15 {
+            ht += 0.2 // 5Hz
+            let sp = Double(step) * 1.4
+            let p = hfEngine.ingestGPS(ApexGPSSnapshot(authState: .authorized, isRunning: true, hasFix: true, speedMPS: sp, speedAccuracyMPS: 0.4, altitudeMeters: 10, horizontalAccuracyMeters: 4, gradePercent: 0, timestampUptime: ht))
+            if case .finished(let r) = p {
+                hfRec = r
+                break
+            }
+        }
+        check(hfRec != nil && (hfRec?.distanceMeters ?? 0) > 15.0, "5Hz GPS-only run accumulates distance without self-locking")
 
         // 4. 0-60 mph + 无效垂直精度（vAcc = -1）不误判坡度 + GPS 距离兜底 + 45s 纯 GPS 超时
         let mphEngine = AccelerationRunEngine(mode: .zeroTo60MPH)

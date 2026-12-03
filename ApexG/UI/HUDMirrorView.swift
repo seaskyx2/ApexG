@@ -46,14 +46,14 @@ public struct HUDMirrorView: View {
                 }
 
                 // 同步测速状态胶囊（不低头即可看 READY / 秒表）
-                if gps.isRunning {
+                if gps.isRunning && gps.hasFix {
                     hudDragBanner(accent: accent, lang: lang)
                 }
 
                 VStack(spacing: 4) {
-                    Text(gps.isRunning ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
+                    Text((gps.isRunning && gps.hasFix) ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
                         .font(.system(size: 116, weight: .black, design: .rounded).monospacedDigit())
-                        .foregroundStyle(accent)
+                        .foregroundStyle((gps.isRunning && gps.hasFix) ? accent : .secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.55)
 
@@ -78,7 +78,7 @@ public struct HUDMirrorView: View {
                         value: String(format: "%+.2f", motion.lateralG),
                         color: ApexPalette.lateralBlue
                     )
-                    if gps.isRunning {
+                    if gps.isRunning && gps.hasFix {
                         hudMetric(
                             title: ApexL10n.t("坡度", "SLOPE", lang: lang),
                             value: ApexFormatter.grade(gps.gradePercent),

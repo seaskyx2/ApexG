@@ -158,6 +158,10 @@ public final class AccelerationRunEngine {
                 }
                 return phase
             }
+            if gps.isRunning, case .finished = phase {
+                // 完赛展示期间的瞬时丢星不得抹除已完成的成绩与曲线
+                return phase
+            }
             lastValidGPS = nil
             phase = .idle
             armedSinceUptime = nil
@@ -287,7 +291,6 @@ public final class AccelerationRunEngine {
                 } else {
                     estimatedSpeedMPS = estimatedSpeedMPS * 0.35 + speed * 0.65
                 }
-                lastIMUUptime = monoNow
 
                 if evaluateTargets(at: monoNow, newSpeedMPS: estimatedSpeedMPS) {
                     recordTrustworthyGPS(speed: speed, time: monoNow)
@@ -380,7 +383,12 @@ public final class AccelerationRunEngine {
             ? (newSpeedMPS >= mode.targetSpeedMPS)
             : (newSpeedMPS <= mode.targetSpeedMPS)
 
-        if reachedTarget {
+        // 静止起步模式在 GPS 尚未确认车辆真实移动前，不允许仅凭 IMU 积分提前判定完赛（防止跌落/拿取手机在 <2.5s 伪造 PB）
+        let canFinish: Bool = !mode.isStandstillStart
+            || gpsConfirmedLaunch
+            || ((lastValidGPS?.speedMPS ?? 0) >= launchGPSThresholdMPS)
+
+        if reachedTarget && canFinish {
             let crossT = ApexKinematicsMath.interpolateCrossingTime(
                 t0: prevTime,
                 v0: prevV,

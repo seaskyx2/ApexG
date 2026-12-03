@@ -1,13 +1,27 @@
 import AVFoundation
 import Foundation
 
-/// 车内低打扰语音播报器：利用 duckOthers 柔和闪避背景声音，并在中断或退后台时及时归还音频通道
+private final class ApexTaggedUtterance: AVSpeechUtterance {
+    let token: UInt64
+
+    init(string: String, token: UInt64) {
+        self.token = token
+        super.init(string: string)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+/// 车内低打扰语音播报器：利用 duckOthers 柔和闪避背景声音，通过单调递增 Token 与区分中断类型安全归还音频焦点
 @MainActor
 public final class ApexVoiceAnnouncer: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private var isDucking = false
-    private var activeUtterance: AVSpeechUtterance?
-    private var currentUtteranceID: ObjectIdentifier?
+    private var nextToken: UInt64 = 0
+    private var activeToken: UInt64?
     private nonisolated(unsafe) var interruptionObserver: NSObjectProtocol?
 
     public override init() {
@@ -17,9 +31,10 @@ public final class ApexVoiceAnnouncer: NSObject, AVSpeechSynthesizerDelegate {
             forName: AVAudioSession.interruptionNotification,
             object: AVAudioSession.sharedInstance(),
             queue: .main
-        ) { [weak self] _ in
+        ) { [weak self] note in
+            let rawType = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
             Task { @MainActor [weak self] in
-                self?.stopSpeaking()
+                self?.handleInterruption(rawType: rawType)
             }
         }
     }
@@ -33,14 +48,15 @@ public final class ApexVoiceAnnouncer: NSObject, AVSpeechSynthesizerDelegate {
     public func speak(_ text: String, language: ApexResolvedLanguage) {
         guard !text.isEmpty else { return }
 
-        let utterance = AVSpeechUtterance(string: text)
+        nextToken &+= 1
+        let token = nextToken
+        activeToken = token
+
+        let utterance = ApexTaggedUtterance(string: text, token: token)
         utterance.voice = AVSpeechSynthesisVoice(language: language == .zhHans ? "zh-CN" : "en-US")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 1.04
         utterance.volume = 0.92
 
-        // 保持对当前活跃 utterance 的强引用并记录 Sendable ID，杜绝旧回调错关新音频会话或并发数据竞争
-        activeUtterance = utterance
-        currentUtteranceID = ObjectIdentifier(utterance)
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
@@ -50,12 +66,27 @@ public final class ApexVoiceAnnouncer: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     public func stopSpeaking() {
-        activeUtterance = nil
-        currentUtteranceID = nil
+        activeToken = nil
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
         deactivateDuckingSession()
+    }
+
+    private func handleInterruption(rawType: UInt?) {
+        guard let rawType, let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        switch type {
+        case .began:
+            // 系统强制抢占期间只停止合成器，保留 isDucking 状态待 .ended 安全归还或覆盖
+            activeToken = nil
+            if synthesizer.isSpeaking {
+                synthesizer.stopSpeaking(at: .immediate)
+            }
+        case .ended:
+            deactivateDuckingSession()
+        @unknown default:
+            break
+        }
     }
 
     private func activateDuckingSession() {
@@ -72,21 +103,19 @@ public final class ApexVoiceAnnouncer: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        let finishedID = ObjectIdentifier(utterance)
+        let token = (utterance as? ApexTaggedUtterance)?.token
         Task { @MainActor [weak self] in
-            guard let self, self.currentUtteranceID == finishedID else { return }
-            self.activeUtterance = nil
-            self.currentUtteranceID = nil
+            guard let self, let token, self.activeToken == token else { return }
+            self.activeToken = nil
             self.deactivateDuckingSession()
         }
     }
 
     nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        let cancelledID = ObjectIdentifier(utterance)
+        let token = (utterance as? ApexTaggedUtterance)?.token
         Task { @MainActor [weak self] in
-            guard let self, self.currentUtteranceID == cancelledID else { return }
-            self.activeUtterance = nil
-            self.currentUtteranceID = nil
+            guard let self, let token, self.activeToken == token else { return }
+            self.activeToken = nil
             self.deactivateDuckingSession()
         }
     }

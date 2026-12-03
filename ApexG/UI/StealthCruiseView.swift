@@ -55,9 +55,9 @@ public struct StealthCruiseView: View {
                         .animation(.easeOut(duration: 0.08), value: motion.combinedG)
 
                     VStack(spacing: 2) {
-                        Text(gps.isRunning ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
+                        Text((gps.isRunning && gps.hasFix) ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
                             .font(.system(size: 92, weight: .bold, design: .rounded).monospacedDigit())
-                            .foregroundStyle(accent.opacity(0.58))
+                            .foregroundStyle(accent.opacity((gps.isRunning && gps.hasFix) ? 0.58 : 0.28))
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
 

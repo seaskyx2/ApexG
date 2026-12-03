@@ -380,9 +380,9 @@ public struct ApexCockpitView: View {
             }
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(gps.isRunning ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
+                Text((gps.isRunning && gps.hasFix) ? ApexFormatter.speedInteger(gps.speedMPS, unit: settings.speedUnit) : "--")
                     .font(.system(size: heroFontSize, weight: .black, design: .rounded).monospacedDigit())
-                    .foregroundStyle(gps.isRunning ? accent : .secondary)
+                    .foregroundStyle((gps.isRunning && gps.hasFix) ? accent : .secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.55)
 

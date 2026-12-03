@@ -18,7 +18,10 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
     private let manager: CLLocationManager
     private var isRunning = false
     private var shouldStartWhenAuthorized = false
-    private var sessionEpoch: UInt64 = 0
+
+    // 线程安全会话代数锁：在 delegate 回调投递 Task 时同步捕获，彻底隔离 resetTrip/切后台 造成的跨会话旧批次污染
+    private let epochLock = NSLock()
+    private nonisolated(unsafe) var lockedEpoch: UInt64 = 0
 
     private var tripStartUptime: TimeInterval?
     private var accumulatedPausedSeconds: TimeInterval = 0
@@ -50,6 +53,22 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
         Self.mapAuth(manager.authorizationStatus)
     }
 
+    @discardableResult
+    private nonisolated func bumpEpoch() -> UInt64 {
+        epochLock.lock()
+        lockedEpoch &+= 1
+        let val = lockedEpoch
+        epochLock.unlock()
+        return val
+    }
+
+    private nonisolated func currentEpoch() -> UInt64 {
+        epochLock.lock()
+        let val = lockedEpoch
+        epochLock.unlock()
+        return val
+    }
+
     public func startIfAuthorizedOrRequest(forceRequest: Bool) {
         shouldStartWhenAuthorized = true
         let status = manager.authorizationStatus
@@ -71,7 +90,7 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
 
     public func stop() {
         shouldStartWhenAuthorized = false
-        sessionEpoch &+= 1
+        bumpEpoch()
         if isRunning {
             manager.stopUpdatingLocation()
             isRunning = false
@@ -82,6 +101,7 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
         }
         previousSample = nil
         gradeAnchorSample = nil
+        smoothedGradePercent = 0
         lastFixUptime = nil
         emitStatusOnly()
     }
@@ -89,7 +109,7 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
     /// 切入后台暂停定位，保留当次行程累计数据并显式通知 UI / 状态机置为非运行态
     public func pauseForBackground() {
         shouldStartWhenAuthorized = false
-        sessionEpoch &+= 1
+        bumpEpoch()
         if isRunning {
             manager.stopUpdatingLocation()
             isRunning = false
@@ -100,12 +120,13 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
         }
         previousSample = nil
         gradeAnchorSample = nil
+        smoothedGradePercent = 0
         lastFixUptime = nil
         emitStatusOnly()
     }
 
     public func resetTrip() {
-        sessionEpoch &+= 1
+        bumpEpoch()
         accumulatedPausedSeconds = 0
         tripStartUptime = isRunning ? ProcessInfo.processInfo.systemUptime : nil
         tripDistanceMeters = 0
@@ -116,7 +137,6 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
         smoothedGradePercent = 0
 
         if isRunning {
-            // 运行中清零仅刷新行程统计，保留当前实时定位与测速待命状态，不伪造丢星
             onTripClockTick?(buildTripSummary(), false)
         } else {
             emitStatusOnly()
@@ -140,7 +160,7 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
 
     private func beginLocationUpdates() {
         guard !isRunning else { return }
-        sessionEpoch &+= 1
+        bumpEpoch()
         isRunning = true
         if tripStartUptime == nil {
             tripStartUptime = ProcessInfo.processInfo.systemUptime
@@ -215,6 +235,7 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
 
     nonisolated public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard !locations.isEmpty else { return }
+        let capturedEpoch = currentEpoch()
         let samples = locations.map { loc in
             ApexLocationSample(
                 latitude: loc.coordinate.latitude,
@@ -228,17 +249,16 @@ public final class ApexLocationCollector: NSObject, CLLocationManagerDelegate {
             )
         }
         Task { @MainActor [weak self] in
-            self?.processLocationSamples(samples)
+            self?.processLocationSamples(samples, expectedEpoch: capturedEpoch)
         }
     }
 
-    private func processLocationSamples(_ samples: [ApexLocationSample]) {
-        guard isRunning, let latest = samples.last else { return }
+    private func processLocationSamples(_ samples: [ApexLocationSample], expectedEpoch: UInt64) {
+        guard isRunning, expectedEpoch == currentEpoch(), let latest = samples.last else { return }
         let nowUptime = ProcessInfo.processInfo.systemUptime
-        let sampleEpoch = sessionEpoch
 
         for sample in samples {
-            guard sampleEpoch == sessionEpoch else { return }
+            guard expectedEpoch == currentEpoch() else { return }
             let hAcc = sample.horizontalAccuracy
             let hasValidFix = hAcc >= 0 && hAcc <= 50.0
             guard hasValidFix else { continue }
